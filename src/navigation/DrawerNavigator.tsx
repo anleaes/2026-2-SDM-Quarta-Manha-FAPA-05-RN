@@ -5,6 +5,9 @@ import LoginScreen from "../screens/accounts/LoginScreen";
 import BrandsScreen, { Brand } from "../screens/brands/BrandsScreen";
 import CreateBrandScreen from "../screens/brands/CreateBrandScreen";
 import EditBrandScreen from "../screens/brands/EditBrandScreen";
+import CategoriesScreen, {
+  Category,
+} from "../screens/categories/CategoriesScreen";
 import CreateEmployeeScreen from "../screens/employees/CreateEmployeeScreen";
 import EditEmployeeScreen from "../screens/employees/EditEmployeeScreen";
 import EmployeesScreen, {
@@ -20,6 +23,9 @@ export type DrawerParamList = {
   Brands: undefined;
   CreateBrand: undefined;
   EditBrand: { brand: Brand };
+  Categories: undefined;
+  CreateCategory: undefined;
+  EditCategory: { category: Category };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -114,6 +120,17 @@ const DrawerNavigator = () => {
         options={{
           title: "Editar Marca",
           drawerItemStyle: { display: "none" },
+        }}
+      />
+
+      <Drawer.Screen
+        name="Categories"
+        component={CategoriesScreen}
+        options={{
+          drawerIcon: ({ color, size }) => (
+            <Ionicons name="list-outline" size={size} color={color} />
+          ),
+          title: "Categorias",
         }}
       />
     </Drawer.Navigator>
