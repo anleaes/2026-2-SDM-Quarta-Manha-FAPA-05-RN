@@ -21,6 +21,7 @@ import EditVehicleModelScreen from "../screens/vehicleModels/EditVehicleModelScr
 import VehicleModelsScreen, {
   VehicleModel,
 } from "../screens/vehicleModels/VehicleModelsScreen";
+import VehiclesScreen, { Vehicle } from "../screens/vehicles/VehiclesScreen";
 
 export type DrawerParamList = {
   Home: undefined;
@@ -36,6 +37,9 @@ export type DrawerParamList = {
   VehicleModels: undefined;
   CreateVehicleModel: undefined;
   EditVehicleModel: { vehicleModel: VehicleModel };
+  Vehicles: undefined;
+  CreateVehicle: undefined;
+  EditVehicle: { vehicle: Vehicle };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -187,6 +191,17 @@ const DrawerNavigator = () => {
         options={{
           title: "Editar Modelo de Veículo",
           drawerItemStyle: { display: "none" },
+        }}
+      />
+
+      <Drawer.Screen
+        name="Vehicles"
+        component={VehiclesScreen}
+        options={{
+          drawerIcon: ({ color, size }) => (
+            <Ionicons name="car-sport-outline" size={size} color={color} />
+          ),
+          title: "Veículos",
         }}
       />
     </Drawer.Navigator>
