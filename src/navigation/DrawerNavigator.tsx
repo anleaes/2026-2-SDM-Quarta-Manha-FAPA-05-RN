@@ -8,6 +8,7 @@ import EditBrandScreen from "../screens/brands/EditBrandScreen";
 import CategoriesScreen, {
   Category,
 } from "../screens/categories/CategoriesScreen";
+import CreateCategoryScreen from "../screens/categories/CreateCategoryScreen";
 import CreateEmployeeScreen from "../screens/employees/CreateEmployeeScreen";
 import EditEmployeeScreen from "../screens/employees/EditEmployeeScreen";
 import EmployeesScreen, {
@@ -131,6 +132,15 @@ const DrawerNavigator = () => {
             <Ionicons name="list-outline" size={size} color={color} />
           ),
           title: "Categorias",
+        }}
+      />
+
+      <Drawer.Screen
+        name="CreateCategory"
+        component={CreateCategoryScreen}
+        options={{
+          title: "Criar Categoria",
+          drawerItemStyle: { display: "none" },
         }}
       />
     </Drawer.Navigator>
