@@ -3,10 +3,11 @@ import { createDrawerNavigator } from "@react-navigation/drawer";
 import CustomDrawerContent from "../components/CustomDrawerContent";
 import LoginScreen from "../screens/accounts/LoginScreen";
 import BrandsScreen, { Brand } from "../screens/brands/BrandsScreen";
+import CreateBrandScreen from "../screens/brands/CreateBrandScreen";
 import CreateEmployeeScreen from "../screens/employees/CreateEmployeeScreen";
 import EditEmployeeScreen from "../screens/employees/EditEmployeeScreen";
 import EmployeesScreen, {
-    Employee,
+  Employee,
 } from "../screens/employees/EmployeesScreen";
 import HomeScreen from "../screens/HomeScreen";
 
@@ -94,6 +95,15 @@ const DrawerNavigator = () => {
             <Ionicons name="pricetag-outline" size={size} color={color} />
           ),
           title: "Marcas",
+        }}
+      />
+
+      <Drawer.Screen
+        name="CreateBrand"
+        component={CreateBrandScreen}
+        options={{
+          title: "Criar Marca",
+          drawerItemStyle: { display: "none" },
         }}
       />
     </Drawer.Navigator>
