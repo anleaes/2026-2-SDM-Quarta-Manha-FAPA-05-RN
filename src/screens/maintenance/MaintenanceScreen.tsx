@@ -6,7 +6,7 @@ import { ActivityIndicator, FlatList, StyleSheet, Text, TouchableOpacity, View, 
 import { DrawerParamList } from '../../navigation/DrawerNavigator';
 import { fetchAPI } from "../../api/client";
 import { Employee } from "../employees/EmployeesScreen";
-// import { Vehicle } from "../vehicles/VehiclesScreen";
+import { Vehicle } from "../vehicles/VehiclesScreen";
 
 type Props = DrawerScreenProps<DrawerParamList, 'Maintenance'>;
 
@@ -22,25 +22,27 @@ export type Maintenance = {
     status         : string;
     reports        : string | null;
     employee       : number;
-    // vehicle        : number;
+    vehicle        : number;
 };
 
-const Row = ({ label, value }) => (
-    <View style={styles.row}>
-        <Text style={styles.label}>{label}</Text>
-        {label === "Laudo" ? (
-            <Text style={styles.link} onPress={() => Linking.openURL(value)}>{value}</Text>
-        ) : (
-            <Text style={styles.value}>{value}</Text>
-        )}
-    </View>
-);
+const Row = ({ label, value }) => {
+    if (value === null) return null;
+    return (<View style={styles.row}>
+                <Text style={styles.label}>{label}</Text>
+                {label === "Laudo" ? (
+                    <Text style={styles.link} onPress={() => Linking.openURL(value)}>{value}</Text>
+                ) : (
+                    <Text style={styles.value}>{value}</Text>
+                )}
+            </View>
+    );
+};
 
 const MaintenanceScreen = ({ navigation }: Props) => {
 
     const [maintenance, setMaintenance] = useState<Maintenance[]>([]);
     const [employees, setEmployees]     = useState<Employee[]>([]);
-    // const [vehicles, setVehicles]    = useState<Vehicle[]>([]);
+    const [vehicles, setVehicles]       = useState<Vehicle[]>([]);
     const [loading, setLoading]         = useState(true);
 
     const fetchMaintenance = async () => {
@@ -48,14 +50,14 @@ const MaintenanceScreen = ({ navigation }: Props) => {
         const [resMaintenance, resEmployees, resVehicles] = await Promise.all([
             fetchAPI("manutencoes/"),
             fetchAPI("funcionarios/"),
-            // fetchAPI("veiculos/")
+            fetchAPI("veiculos/")
         ])
         const dataMaintenance = await resMaintenance.json();
         const dataEmployees   = await resEmployees.json();
-        // const dataVehicles    = await resVehicles.json();
+        const dataVehicles    = await resVehicles.json();
         setMaintenance(dataMaintenance);
         setEmployees(dataEmployees);
-        // setVehicles(dataVehicles);
+        setVehicles(dataVehicles);
         setLoading(false);
     };
 
@@ -69,16 +71,16 @@ const MaintenanceScreen = ({ navigation }: Props) => {
         const res = await fetchAPI(`manutencoes/${id}/`, {
             method: 'DELETE',
         });
-        setMaintenace(prev => prev.filter(m => m.id !== id));
+        setMaintenance(prev => prev.filter(m => m.id !== id));
     };
 
     const getEmployee = (id: number) => {
         return employees.find((e) => e.id === id).name;
     }
 
-    // const getPlate = (id: number) => {
-    //     return vehicles.find((v) => v.id === id).plate;
-    // }
+    const getPlate = (id: number) => {
+        return vehicles.find((v) => v.id === id).plate;
+    }
 
     const renderItem = ({ item }: { item: Maintenance }) => (
         <View style={styles.card}>
@@ -93,7 +95,7 @@ const MaintenanceScreen = ({ navigation }: Props) => {
             <Row label="Status"          value={item.status}/>
             <Row label="Laudo"           value={item.reports}/>
             <Row label="Responsável"     value={getEmployee(item.employee)}/>
-            {/* <Row label="Placa"           value={getPlate(item.vehicle)}/> */}
+            <Row label="Placa"           value={getPlate(item.vehicle)}/>
 
             <TouchableOpacity
                 style={styles.editButton}
