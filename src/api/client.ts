@@ -21,9 +21,9 @@ export const fetchAPI = async (path: string, options: RequestInit = {}) => {
     return response;
 };
 
-export const uploadFile = async () => {
+export const uploadFile = async (type?: string) => {
     const result = await DocumentPicker.getDocumentAsync({
-        type: "*/*"
+        type: type ?? "*/*"
     });
     return result.canceled ? null : result.assets[0];
 };
