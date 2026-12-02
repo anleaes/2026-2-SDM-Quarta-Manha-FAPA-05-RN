@@ -30,7 +30,7 @@ const CreateMaintenanceScreen = ({ navigation }: Props) => {
     const [status, setStatus]               = useState(Status[0].value);
     const [reports, setReports]             = useState<DocumentPicker.DocumentPickerAsset | null>(null);
     const [employee, setEmployee]           = useState(0);
-    const [vehicle, setVehicle]            = useState(0);
+    const [vehicle, setVehicle]             = useState(0);
 
     const [employees, setEmployees] = useState<Employee[]>([]);
     const [vehicles, setVehicles]   = useState<Vehicle[]>([]);
@@ -41,8 +41,8 @@ const CreateMaintenanceScreen = ({ navigation }: Props) => {
             fetchAPI("funcionarios/"),
             fetchAPI("veiculos/")
         ])
-        const dataEmployees   = await resEmployees.json();
-        const dataVehicles    = await resVehicles.json();
+        const dataEmployees = await resEmployees.json();
+        const dataVehicles  = await resVehicles.json();
         setEmployees(dataEmployees);
         setVehicles(dataVehicles);
 
@@ -77,18 +77,24 @@ const CreateMaintenanceScreen = ({ navigation }: Props) => {
 
             form.append("desc", desc);
             form.append("type", type);
-            form.append("expectedStart", expectedStart);
-            form.append("expectendEnd", expectendEnd);
-            if (actualStart) form.append("actualStart", actualStart);
-            if (actualEnd)   form.append("actualEnd", actualEnd);
+            form.append("expected_start", expectedStart);
+            form.append("expected_end", expectedEnd);
+            if (actualStart) form.append("actual_start", actualStart);
+            if (actualEnd)   form.append("actual_end", actualEnd);
             form.append("cost", cost);
             form.append("status", status);
             if (reports) {
-                form.append("reports", {
-                    uri  : reports.uri,
-                    name : reports.name,
-                    type : reports.mimeType,
-                } as any);
+                // NOTE: Web provides a file attribute
+                if (reports.file) {
+                    form.append("reports", reports.file);
+                }
+                else {
+                    form.append("reports", {
+                        uri  : reports.uri,
+                        name : reports.name,
+                        type : reports.mimeType ?? "application/octet-stream",
+                    } as any);
+                }
             }
             form.append("employee", employee);
             form.append("vehicle", vehicle);
@@ -111,93 +117,98 @@ const CreateMaintenanceScreen = ({ navigation }: Props) => {
         <View style={styles.container}>
             <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
 
-            <Text style={styles.title}>Manutenção</Text>
+                <Text style={styles.title}>Manutenção</Text>
 
-            <Text style={styles.label}>Descrição</Text>
-            <TextInput
-                value={desc}
-                onChangeText={setDesc}
-                style={styles.input}
-            />
+                <Text style={styles.label}>Descrição</Text>
+                <TextInput
+                    value={desc}
+                    onChangeText={setDesc}
+                    style={styles.input}
+                />
 
-            <Text style={styles.label}>Tipo</Text>
-            <TextInput
-                value={type}
-                onChangeText={setType}
-                style={styles.input}
-            />
+                <Text style={styles.label}>Tipo</Text>
+                <TextInput
+                    value={type}
+                    onChangeText={setType}
+                    style={styles.input}
+                />
 
-            <Text style={styles.label}>Início Previsto</Text>
-            <TextInput
-                value={expectedStart}
-                onChangeText={setExpectedStart}
-                style={styles.input}
-            />
+                <Text style={styles.label}>Início Previsto</Text>
+                <TextInput
+                    value={expectedStart}
+                    onChangeText={setExpectedStart}
+                    style={styles.input}
+                />
 
-            <Text style={styles.label}>Fim Previsto</Text>
-            <TextInput
-                value={expectedEnd}
-                onChangeText={setExpectedEnd}
-                style={styles.input}
-            />
+                <Text style={styles.label}>Fim Previsto</Text>
+                <TextInput
+                    value={expectedEnd}
+                    onChangeText={setExpectedEnd}
+                    style={styles.input}
+                />
 
-            <Text style={styles.label}>Início Real</Text>
-            <TextInput
-                value={actualStart}
-                onChangeText={setActualStart}
-                style={styles.input}
-            />
+                <Text style={styles.label}>Início Real</Text>
+                <TextInput
+                    value={actualStart}
+                    onChangeText={setActualStart}
+                    style={styles.input}
+                />
 
-            <Text style={styles.label}>Fim Real</Text>
-            <TextInput
-                value={actualEnd}
-                onChangeText={setActualEnd}
-                style={styles.input}
-            />
+                <Text style={styles.label}>Fim Real</Text>
+                <TextInput
+                    value={actualEnd}
+                    onChangeText={setActualEnd}
+                    style={styles.input}
+                />
 
-            <Text style={styles.label}>Custo</Text>
-            <TextInput
-                value={cost}
-                onChangeText={setCost}
-                style={styles.input}
-            />
+                <Text style={styles.label}>Custo</Text>
+                <TextInput
+                    value={cost}
+                    onChangeText={setCost}
+                    style={styles.input}
+                />
 
-            <Text style={styles.label}>Status</Text>
-            <Picker selectedValue={status} onValueChange={setStatus}>
-                {Status.map(s => (
-                    <Picker.Item label={s.label} key={s.value} value={s.value}/>
-                ))}
-            </Picker>
+                <Text style={styles.label}>Status</Text>
+                <Picker selectedValue={status} onValueChange={setStatus}>
+                    {Status.map(s => (
+                        <Picker.Item label={s.label} key={s.value} value={s.value}/>
+                    ))}
+                </Picker>
 
-            <Text style={styles.label}>Laudo</Text>
-            <TouchableOpacity
-                style={styles.reports}
-                onPress={async () => setReports(await uploadFile())}
-            >
-                <Text style={styles.reportsName}>Carregar Arquivo</Text>
-            </TouchableOpacity>
+                <Text style={styles.label}>Laudo</Text>
+                <TouchableOpacity
+                    style={styles.reports}
+                    onPress={async () => {
+                        const file = await uploadFile();
+                        if (file) setReports(file);
+                    }}
+                >
+                    <Text style={styles.reportsName}>
+                        {reports ? reports.name : "Carregar Arquivo"}
+                    </Text>
+                </TouchableOpacity>
 
-            <Text style={styles.label}>Responsável</Text>
-            <Picker selectedValue={employee} onValueChange={setEmployee}>
-                {employees.map(e => (
-                    <Picker.Item label={e.name} key={e.id} value={e.id}/>
-                ))}
-            </Picker>
+                <Text style={styles.label}>Responsável</Text>
+                <Picker selectedValue={employee} onValueChange={setEmployee}>
+                    {employees.map(e => (
+                        <Picker.Item label={e.name} key={e.id} value={e.id}/>
+                    ))}
+                </Picker>
 
-            <Text style={styles.label}>Veículo</Text>
-            <Picker selectedValue={vehicle} onValueChange={setVehicle}>
-                {vehicles.map(v => (
-                    <Picker.Item label={v.plate} key={v.id} value={v.id}/>
-                ))}
-            </Picker>
+                <Text style={styles.label}>Veículo</Text>
+                <Picker selectedValue={vehicle} onValueChange={setVehicle}>
+                    {vehicles.map(v => (
+                        <Picker.Item label={v.plate} key={v.id} value={v.id}/>
+                    ))}
+                </Picker>
 
-            <View style={styles.submit}>
-                {saving
-                    ? <ActivityIndicator size="large" color="#4B7BE5" />
-                    : <Button title="Salvar" onPress={handleSave} color="#4B7BE5" />
-                }
-                <Button title="Voltar" onPress={() => navigation.navigate("Maintenance")} />
-            </View>
+                <View style={styles.submit}>
+                    {saving
+                        ? <ActivityIndicator size="large" color="#4B7BE5" />
+                        : <Button title="Salvar" onPress={handleSave} color="#4B7BE5" />
+                    }
+                    <Button title="Voltar" onPress={() => navigation.navigate("Maintenance")} />
+                </View>
             </ScrollView>
         </View>
     );
