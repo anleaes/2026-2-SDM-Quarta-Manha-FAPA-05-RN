@@ -34,7 +34,7 @@ const nowLocal = () => {
 
 const CreatePaymentScreen = ({ navigation }: Props) => {
 
-    const [cost, setCost]          = useState("");
+    const [cost, setCost]          = useState("0");
     const [type, setType]          = useState(Type[0].value);
     const [status, setStatus]      = useState(Status[0].value);
     const [cratedAt, setCreatedAt] = useState(nowLocal());
@@ -64,7 +64,7 @@ const CreatePaymentScreen = ({ navigation }: Props) => {
 
     useFocusEffect(
         useCallback(() => {
-            setCost("");
+            setCost("0");
             setType(Type[0].value);
             setStatus(Status[0].value);
             setCreatedAt(nowLocal());
@@ -122,6 +122,13 @@ const CreatePaymentScreen = ({ navigation }: Props) => {
             <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
 
                 <Text style={styles.title}>Pagamentos</Text>
+
+                <Text style={styles.label}>Valor</Text>
+                <TextInput
+                    value={cost}
+                    onChangeText={setCost}
+                    style={styles.input}
+                />
 
                 <Text style={styles.label}>Forma</Text>
                 <Picker selectedValue={type} onValueChange={setType}>
