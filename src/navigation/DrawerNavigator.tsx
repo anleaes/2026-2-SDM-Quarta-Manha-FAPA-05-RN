@@ -273,6 +273,33 @@ const DrawerNavigator = () => {
                 }}
             />
 
+            <Drawer.Screen
+                name="Maintenance"
+                component={MaintenanceScreen}
+                options={{
+                    drawerIcon : ({ color, size }) => <Ionicons name="settings-outline" size={size} color={color} />,
+                    title      : "Manutenções",
+                }}
+            />
+
+            <Drawer.Screen
+                name="CreateMaintenance"
+                component={CreateMaintenanceScreen}
+                options={{
+                    title           : "Criar Manutenção",
+                    drawerItemStyle : { display : "none" },
+                }}
+            />
+
+            <Drawer.Screen
+                name="EditMaintenance"
+                component={EditMaintenanceScreen}
+                options={{
+                    title           : "Editar Manutenção",
+                    drawerItemStyle : { display : "none" },
+                }}
+            />
+
         </Drawer.Navigator>
     );
 };
