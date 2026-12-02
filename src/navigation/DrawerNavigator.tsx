@@ -30,6 +30,10 @@ import MaintenanceScreen, { Maintenance } from '../screens/maintenance/Maintenan
 import CreateMaintenanceScreen from '../screens/maintenance/CreateMaintenanceScreen';
 import EditMaintenanceScreen from '../screens/maintenance/EditMaintenanceScreen';
 
+import InspectionsScreen, { Inspection } from '../screens/inspections/InspectionsScreen';
+import CreateInspectionScreen from '../screens/inspections/CreateInspectionScreen';
+import EditInspectionScreen from '../screens/inspections/EditInspectionScreen';
+
 export type DrawerParamList = {
   Home: undefined;
   Employee: undefined;
@@ -53,6 +57,9 @@ export type DrawerParamList = {
   Maintenance       : undefined;
   CreateMaintenance : undefined;
   EditMaintenance   : { maintenance: Maintenance };
+  Inspection        : undefined;
+  CreateInspection  : undefined;
+  EditInspection    : { inspection: Inspection };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -269,6 +276,33 @@ const DrawerNavigator = () => {
                 component={EditMaintenanceScreen}
                 options={{
                     title           : "Editar Manutenção",
+                    drawerItemStyle : { display : "none" },
+                }}
+            />
+
+            <Drawer.Screen
+                name="Inspections"
+                component={InspectionsScreen}
+                options={{
+                    drawerIcon : ({ color, size }) => <Ionicons name="settings-outline" size={size} color={color} />,
+                    title      : "Vistorias",
+                }}
+            />
+
+            <Drawer.Screen
+                name="CreateInspection"
+                component={CreateInspectionScreen}
+                options={{
+                    title           : "Criar Vistoria",
+                    drawerItemStyle : { display : "none" },
+                }}
+            />
+
+            <Drawer.Screen
+                name="EditInspection"
+                component={EditInspectionScreen}
+                options={{
+                    title           : "Editar Vistoria",
                     drawerItemStyle : { display : "none" },
                 }}
             />
