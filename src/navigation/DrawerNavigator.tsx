@@ -16,6 +16,7 @@ import EmployeesScreen, {
   Employee,
 } from "../screens/employees/EmployeesScreen";
 import HomeScreen from "../screens/HomeScreen";
+import VehicleModelsScreen from "../screens/vehicleModels/VehicleModelsScreen";
 
 export type DrawerParamList = {
   Home: undefined;
@@ -28,6 +29,9 @@ export type DrawerParamList = {
   Categories: undefined;
   CreateCategory: undefined;
   EditCategory: { category: Category };
+  VehicleModels: undefined;
+  CreateVehicleModel: undefined;
+  EditVehicleModel: { vehicleModel: VehicleModel };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -150,6 +154,17 @@ const DrawerNavigator = () => {
         options={{
           title: "Editar Categoria",
           drawerItemStyle: { display: "none" },
+        }}
+      />
+
+      <Drawer.Screen
+        name="VehicleModels"
+        component={VehicleModelsScreen}
+        options={{
+          drawerIcon: ({ color, size }) => (
+            <Ionicons name="car-outline" size={size} color={color} />
+          ),
+          title: "Modelos de Veículos",
         }}
       />
     </Drawer.Navigator>
