@@ -17,6 +17,7 @@ import EmployeesScreen, {
 } from "../screens/employees/EmployeesScreen";
 import HomeScreen from "../screens/HomeScreen";
 import CreateVehicleModelScreen from "../screens/vehicleModels/CreateVehicleModelScreen";
+import EditVehicleModelScreen from "../screens/vehicleModels/EditVehicleModelScreen";
 import VehicleModelsScreen, {
   VehicleModel,
 } from "../screens/vehicleModels/VehicleModelsScreen";
@@ -176,6 +177,15 @@ const DrawerNavigator = () => {
         component={CreateVehicleModelScreen}
         options={{
           title: "Criar Modelo de Veículo",
+          drawerItemStyle: { display: "none" },
+        }}
+      />
+
+      <Drawer.Screen
+        name="EditVehicleModel"
+        component={EditVehicleModelScreen}
+        options={{
+          title: "Editar Modelo de Veículo",
           drawerItemStyle: { display: "none" },
         }}
       />

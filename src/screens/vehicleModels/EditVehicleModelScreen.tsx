@@ -2,14 +2,14 @@ import { Picker } from "@react-native-picker/picker";
 import { DrawerScreenProps } from "@react-navigation/drawer";
 import { useEffect, useState } from "react";
 import {
-    ActivityIndicator,
-    Button,
-    ScrollView,
-    StyleSheet,
-    Switch,
-    Text,
-    TextInput,
-    View,
+  ActivityIndicator,
+  Button,
+  ScrollView,
+  StyleSheet,
+  Switch,
+  Text,
+  TextInput,
+  View,
 } from "react-native";
 import { fetchAPI } from "../../api/client";
 import { DrawerParamList } from "../../navigation/DrawerNavigator";
@@ -23,8 +23,8 @@ const EditVehicleModelScreen = ({ route, navigation }: Props) => {
 
   const [brands, setBrands] = useState<Brand[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
-  const [brand, setBrand] = useState<number | null>(null);
-  const [category, setCategory] = useState<number | null>(null);
+  const [brand, setBrand] = useState("");
+  const [category, setCategory] = useState("");
   const [name, setName] = useState("");
   const [engine, setEngine] = useState("");
   const [transmission, setTransmission] = useState("");
@@ -47,8 +47,8 @@ const EditVehicleModelScreen = ({ route, navigation }: Props) => {
 
   useEffect(() => {
     fetchOptions();
-    setBrand(vehicleModel.brand);
-    setCategory(vehicleModel.category);
+    setBrand(vehicleModel.brand.toString());
+    setCategory(vehicleModel.category.toString());
     setName(vehicleModel.name);
     setEngine(vehicleModel.engine);
     setTransmission(vehicleModel.transmission);
@@ -66,8 +66,8 @@ const EditVehicleModelScreen = ({ route, navigation }: Props) => {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        brand: brand,
-        category: category,
+        brand: Number(brand),
+        category: Number(category),
         name: name,
         engine: engine,
         transmission: transmission,
@@ -94,9 +94,9 @@ const EditVehicleModelScreen = ({ route, navigation }: Props) => {
         onValueChange={(value) => setBrand(value)}
         style={styles.input}
       >
-        <Picker.Item label="Selecione uma marca" value={null} />
+        <Picker.Item label="Selecione uma marca" value="" />
         {brands.map((b) => (
-          <Picker.Item key={b.id} label={b.name} value={b.id} />
+          <Picker.Item key={b.id} label={b.name} value={b.id.toString()} />
         ))}
       </Picker>
 
@@ -106,9 +106,9 @@ const EditVehicleModelScreen = ({ route, navigation }: Props) => {
         onValueChange={(value) => setCategory(value)}
         style={styles.input}
       >
-        <Picker.Item label="Selecione uma categoria" value={null} />
+        <Picker.Item label="Selecione uma categoria" value="" />
         {categories.map((c) => (
-          <Picker.Item key={c.id} label={c.name} value={c.id} />
+          <Picker.Item key={c.id} label={c.name} value={c.id.toString()} />
         ))}
       </Picker>
 
