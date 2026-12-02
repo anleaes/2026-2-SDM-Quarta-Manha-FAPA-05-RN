@@ -156,10 +156,10 @@ const CreatePaymentScreen = ({ navigation }: Props) => {
                     style={styles.receipt}
                     onPress={async () => {
                         const file = await uploadFile();
-                        if (file) setPhoto(file);
+                        if (file) setReceipt(file);
                     }}
                 >
-                    <Text style={styles.photoName}>
+                    <Text style={styles.receiptName}>
                         {receipt ? receipt.name : "Carregar Arquivo"}
                     </Text>
                 </TouchableOpacity>
@@ -220,7 +220,7 @@ const styles = StyleSheet.create({
     submit: {
         marginTop: 16,
     },
-    photoName: {
+    receiptName: {
         color: "blue",
         paddingVertical: 7,
     },
