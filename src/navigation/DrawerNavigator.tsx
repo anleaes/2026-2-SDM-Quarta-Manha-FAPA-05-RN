@@ -10,6 +10,7 @@ import CategoriesScreen, {
 } from "../screens/categories/CategoriesScreen";
 import CreateCategoryScreen from "../screens/categories/CreateCategoryScreen";
 import EditCategoryScreen from "../screens/categories/EditCategoryScreen";
+import CnhsScreen, { CNH } from "../screens/cnhs/CnhsScreen";
 import CreateEmployeeScreen from "../screens/employees/CreateEmployeeScreen";
 import EditEmployeeScreen from "../screens/employees/EditEmployeeScreen";
 import EmployeesScreen, {
@@ -42,6 +43,9 @@ export type DrawerParamList = {
   Vehicles: undefined;
   CreateVehicle: undefined;
   EditVehicle: { vehicle: Vehicle };
+  Cnhs: undefined;
+  CreateCnh: undefined;
+  EditCnh: { cnh: CNH };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -222,6 +226,17 @@ const DrawerNavigator = () => {
         options={{
           title: "Editar Veículo",
           drawerItemStyle: { display: "none" },
+        }}
+      />
+
+      <Drawer.Screen
+        name="Cnhs"
+        component={CnhsScreen}
+        options={{
+          drawerIcon: ({ color, size }) => (
+            <Ionicons name="card-outline" size={size} color={color} />
+          ),
+          title: "CNHs",
         }}
       />
     </Drawer.Navigator>
