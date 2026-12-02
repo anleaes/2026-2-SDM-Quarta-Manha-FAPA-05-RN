@@ -1,3 +1,5 @@
+import * as DocumentPicker from "expo-document-picker";
+
 export const API_URL = "http://localhost:8000/api/";
 
 export const fetchAPI = async (path: string, options: RequestInit = {}) => {
@@ -17,4 +19,11 @@ export const fetchAPI = async (path: string, options: RequestInit = {}) => {
     }
 
     return response;
+};
+
+export const uploadFile = async () => {
+    const result = await DocumentPicker.getDocumentAsync({
+        type: "*/*"
+    });
+    return result.canceled ? null : result.assets[0];
 };
