@@ -26,6 +26,10 @@ import CreateVehicleScreen from "../screens/vehicles/CreateVehicleScreen";
 import EditVehicleScreen from "../screens/vehicles/EditVehicleScreen";
 import VehiclesScreen, { Vehicle } from "../screens/vehicles/VehiclesScreen";
 
+import MaintenanceScreen, { Maintenance } from '../screens/maintenance/MaintenanceScreen';
+import CreateMaintenanceScreen from '../screens/maintenance/CreateMaintenanceScreen';
+import EditMaintenanceScreen from '../screens/maintenance/EditMaintenanceScreen';
+
 export type DrawerParamList = {
   Home: undefined;
   Employee: undefined;
@@ -46,6 +50,9 @@ export type DrawerParamList = {
   Cnhs: undefined;
   CreateCnh: undefined;
   EditCnh: { cnh: CNH };
+  Maintenance       : undefined;
+  CreateMaintenance : undefined;
+  EditMaintenance   : { maintenance: Maintenance };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -239,8 +246,35 @@ const DrawerNavigator = () => {
           title: "CNHs",
         }}
       />
-    </Drawer.Navigator>
-  );
+            <Drawer.Screen
+                name="Maintenance"
+                component={MaintenanceScreen}
+                options={{
+                    drawerIcon : ({ color, size }) => <Ionicons name="settings-outline" size={size} color={color} />,
+                    title      : "Manutenções",
+                }}
+            />
+
+            <Drawer.Screen
+                name="CreateMaintenance"
+                component={CreateMaintenanceScreen}
+                options={{
+                    title           : "Criar Manutenção",
+                    drawerItemStyle : { display : "none" },
+                }}
+            />
+
+            <Drawer.Screen
+                name="EditMaintenance"
+                component={EditMaintenanceScreen}
+                options={{
+                    title           : "Editar Manutenção",
+                    drawerItemStyle : { display : "none" },
+                }}
+            />
+
+        </Drawer.Navigator>
+    );
 };
 
 export default DrawerNavigator;
