@@ -16,7 +16,10 @@ import EmployeesScreen, {
   Employee,
 } from "../screens/employees/EmployeesScreen";
 import HomeScreen from "../screens/HomeScreen";
-import VehicleModelsScreen from "../screens/vehicleModels/VehicleModelsScreen";
+import CreateVehicleModelScreen from "../screens/vehicleModels/CreateVehicleModelScreen";
+import VehicleModelsScreen, {
+  VehicleModel,
+} from "../screens/vehicleModels/VehicleModelsScreen";
 
 export type DrawerParamList = {
   Home: undefined;
@@ -165,6 +168,15 @@ const DrawerNavigator = () => {
             <Ionicons name="car-outline" size={size} color={color} />
           ),
           title: "Modelos de Veículos",
+        }}
+      />
+
+      <Drawer.Screen
+        name="CreateVehicleModel"
+        component={CreateVehicleModelScreen}
+        options={{
+          title: "Criar Modelo de Veículo",
+          drawerItemStyle: { display: "none" },
         }}
       />
     </Drawer.Navigator>
