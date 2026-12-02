@@ -92,7 +92,7 @@ const EditInspectionScreen = ({ route, navigation }: Props) => {
             form.append("employee", employee);
             form.append("rental", rental);
 
-            const response = await fetchAPI("vistorias/", {
+            const response = await fetchAPI(`vistorias/${inspection.id}/`, {
                 method  : "PATCH",
                 body    : form,
             });
