@@ -30,6 +30,10 @@ import MaintenanceScreen, { Maintenance } from '../screens/maintenance/Maintenan
 import CreateMaintenanceScreen from '../screens/maintenance/CreateMaintenanceScreen';
 import EditMaintenanceScreen from '../screens/maintenance/EditMaintenanceScreen';
 
+import InspectionsScreen, { Inspection } from '../screens/inspections/InspectionsScreen';
+import CreateInspectionScreen from '../screens/inspections/CreateInspectionScreen';
+import EditInspectionScreen from '../screens/inspections/EditInspectionScreen';
+
 export type DrawerParamList = {
   Home: undefined;
   Employee: undefined;
@@ -249,33 +253,6 @@ const DrawerNavigator = () => {
           title: "CNHs",
         }}
       />
-            <Drawer.Screen
-                name="Maintenance"
-                component={MaintenanceScreen}
-                options={{
-                    drawerIcon : ({ color, size }) => <Ionicons name="settings-outline" size={size} color={color} />,
-                    title      : "Manutenções",
-                }}
-            />
-
-            <Drawer.Screen
-                name="CreateMaintenance"
-                component={CreateMaintenanceScreen}
-                options={{
-                    title           : "Criar Manutenção",
-                    drawerItemStyle : { display : "none" },
-                }}
-            />
-
-            <Drawer.Screen
-                name="EditMaintenance"
-                component={EditMaintenanceScreen}
-                options={{
-                    title           : "Editar Manutenção",
-                    drawerItemStyle : { display : "none" },
-                }}
-            />
-
             <Drawer.Screen
                 name="Maintenance"
                 component={MaintenanceScreen}
