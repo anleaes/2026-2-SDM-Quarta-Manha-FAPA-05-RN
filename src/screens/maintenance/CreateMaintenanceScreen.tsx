@@ -4,9 +4,9 @@ import { useFocusEffect } from 'expo-router';
 import { Picker } from '@expo/ui';
 import * as DocumentPicker from "expo-document-picker";
 import React, { useCallback, useState } from 'react';
-import { ActivityIndicator, FlatList, StyleSheet, Text, TouchableOpacity, View, TextInput, Button, Switch } from 'react-native';
+import { ActivityIndicator, FlatList, StyleSheet, Text, TouchableOpacity, View, TextInput, Button, Switch, ScrollView } from 'react-native';
 import { DrawerParamList } from '../../navigation/DrawerNavigator';
-import { fetchAPI } from "../../api/client";
+import { fetchAPI, uploadFile } from "../../api/client";
 import { Employee } from "../employees/EmployeesScreen"
 import { Vehicle } from "../vehicles/VehiclesScreen"
 
@@ -26,28 +26,29 @@ const CreateMaintenanceScreen = ({ navigation }: Props) => {
     const [expectedEnd, setExpectedEnd]     = useState("");
     const [actualStart, setActualStart]     = useState("");
     const [actualEnd, setActualEnd]         = useState("");
-    const [cost, setCost]                   = useState(0);
+    const [cost, setCost]                   = useState("0");
     const [status, setStatus]               = useState(Status[0].value);
     const [reports, setReports]             = useState<DocumentPicker.DocumentPickerAsset | null>(null);
     const [employee, setEmployee]           = useState(0);
-    // TODO: Add vehicles
-    // const [vehicle, setVehicles]            = useState(0);
+    const [vehicle, setVehicle]            = useState(0);
 
     const [employees, setEmployees] = useState<Employee[]>([]);
-    // const [vehicles, setVehicles]   = useState<Vehicle[]>([]);
+    const [vehicles, setVehicles]   = useState<Vehicle[]>([]);
     const [saving, setSaving]       = useState(false);
 
     const fetchData = async () => {
         const [resEmployees, resVehicles] = await Promise.all([
             fetchAPI("funcionarios/"),
-            // fetchAPI("veiculos/")
+            fetchAPI("veiculos/")
         ])
         const dataEmployees   = await resEmployees.json();
-        // const dataVehicles    = await resVehicles.json();
+        const dataVehicles    = await resVehicles.json();
         setEmployees(dataEmployees);
-        // setVehicles(dataVehicles);
+        setVehicles(dataVehicles);
 
+        // NOTE: Default values
         setEmployee(dataEmployees[0].id);
+        setVehicle(dataVehicles[0].id);
     };
 
     useFocusEffect(
@@ -58,11 +59,11 @@ const CreateMaintenanceScreen = ({ navigation }: Props) => {
             setExpectedEnd("");
             setActualStart("");
             setActualEnd("");
-            setCost(0);
+            setCost("0");
             setStatus(Status[0].value);
             setReports(null);
             setEmployee(0);
-            // setVehicle(0);
+            setVehicle(0);
             setSaving(false);
             fetchData();
         }, [])
@@ -70,30 +71,46 @@ const CreateMaintenanceScreen = ({ navigation }: Props) => {
 
     const handleSave = async () => {
         setSaving(true);
-        const response = await fetchAPI("manutencoes/", {
-            method  : "POST",
-            headers : { "Content-Type" : "application/json" },
-            body    : JSON.stringify({
-                // TODO: This does not support files, se we can't send reports
-                desc           : desc,
-                type           : type,
-                expected_start : expectedStart,
-                expected_end   : expectedEnd,
-                actual_start   : actualStart || null,
-                actual_end     : actualEnd   || null,
-                cost           : cost,
-                status         : status,
-                reports        : reports,
-                employee       : employee,
-                // vehicle     : vehicle,
-            }),
-        });
-        navigation.navigate("Maintenance");
-        setSaving(false);
+
+        try {
+            const form = new FormData();
+
+            form.append("desc", desc);
+            form.append("type", type);
+            form.append("expectedStart", expectedStart);
+            form.append("expectendEnd", expectendEnd);
+            if (actualStart) form.append("actualStart", actualStart);
+            if (actualEnd)   form.append("actualEnd", actualEnd);
+            form.append("cost", cost);
+            form.append("status", status);
+            if (reports) {
+                form.append("reports", {
+                    uri  : reports.uri,
+                    name : reports.name,
+                    type : reports.mimeType,
+                } as any);
+            }
+            form.append("employee", employee);
+            form.append("vehicle", vehicle);
+
+            const response = await fetchAPI("manutencoes/", {
+                method  : "POST",
+                body    : form,
+            });
+
+            navigation.navigate("Maintenance");
+
+        } catch (e) {
+            console.log(`ERROR: ${e}`);
+        } finally {
+            setSaving(false);
+        }
     };
 
     return (
         <View style={styles.container}>
+            <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
+
             <Text style={styles.title}>Manutenção</Text>
 
             <Text style={styles.label}>Descrição</Text>
@@ -152,12 +169,13 @@ const CreateMaintenanceScreen = ({ navigation }: Props) => {
                 ))}
             </Picker>
 
-            {/* <Text style={styles.label}>Laudo</Text> */}
-            {/* <TextInput */}
-            {/*     value={status} */}
-            {/*     onChangeText={setStatus} */}
-            {/*     style={styles.input} */}
-            {/* /> */}
+            <Text style={styles.label}>Laudo</Text>
+            <TouchableOpacity
+                style={styles.reports}
+                onPress={async () => setReports(await uploadFile())}
+            >
+                <Text style={styles.reportsName}>Carregar Arquivo</Text>
+            </TouchableOpacity>
 
             <Text style={styles.label}>Responsável</Text>
             <Picker selectedValue={employee} onValueChange={setEmployee}>
@@ -166,20 +184,21 @@ const CreateMaintenanceScreen = ({ navigation }: Props) => {
                 ))}
             </Picker>
 
-            {/* <Text style={styles.label}>Veículo</Text> */}
-            {/* <Picker selectedValue={vehicle} onValueChange={setVehicle}> */}
-            {/*     {vehicles.map(v => ( */}
-            {/*         <Picker.Item label={v.plate} key={v.id} value={v.id}/> */}
-            {/*     ))} */}
-            {/* </Picker> */}
+            <Text style={styles.label}>Veículo</Text>
+            <Picker selectedValue={vehicle} onValueChange={setVehicle}>
+                {vehicles.map(v => (
+                    <Picker.Item label={v.plate} key={v.id} value={v.id}/>
+                ))}
+            </Picker>
 
             <View style={styles.submit}>
                 {saving
                     ? <ActivityIndicator size="large" color="#4B7BE5" />
                     : <Button title="Salvar" onPress={handleSave} color="#4B7BE5" />
                 }
-                <Button title="Voltar" onPress={() => navigation.navigate("Employees")} />
+                <Button title="Voltar" onPress={() => navigation.navigate("Maintenance")} />
             </View>
+            </ScrollView>
         </View>
     );
 };
@@ -187,7 +206,8 @@ const CreateMaintenanceScreen = ({ navigation }: Props) => {
 const styles = StyleSheet.create({
     container: {
         flex            : 1,
-        padding         : 16,
+        // TODO: Remove this on other views that use scroll so the bar goes to the far right
+        // padding         : 16,
         backgroundColor : '#fff'
     },
     title: {
@@ -212,6 +232,18 @@ const styles = StyleSheet.create({
     },
     submit: {
         marginTop: 16,
+    },
+    reportsName: {
+        color: "blue",
+        paddingVertical: 7,
+    },
+    scroll: {
+        flex            : 1,
+        backgroundColor : '#fff',
+    },
+    content: {
+        padding       : 16,
+        paddingBottom : 40,
     },
 });
 
