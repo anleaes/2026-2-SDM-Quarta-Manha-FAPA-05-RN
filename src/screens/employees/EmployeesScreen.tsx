@@ -41,7 +41,7 @@ const EmployeesScreen = ({ navigation }: Props) => {
         const res = await fetchAPI(`funcionarios/${id}/`, {
             method: 'DELETE',
         });
-        setEmployees(prev => prev.filter(c => c.id !== id));
+        setEmployees(prev => prev.filter(e => e.id !== id));
     };
 
     const renderItem = ({ item }: { item: Employee }) => (

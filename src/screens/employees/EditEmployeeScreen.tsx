@@ -127,9 +127,6 @@ const styles = StyleSheet.create({
         marginBottom : 12,
         alignItems   : "center",
     },
-    Button: {
-        marginVertical : 12,
-    },
 });
 
 export default EditEmployeeScreen;
