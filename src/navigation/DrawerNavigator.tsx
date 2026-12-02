@@ -54,6 +54,7 @@ export type DrawerParamList = {
   CreateMaintenance : undefined;
   EditMaintenance   : { maintenance: Maintenance };
   Inspection        : undefined;
+  CreateInspection  : undefined;
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -307,6 +308,15 @@ const DrawerNavigator = () => {
                 options={{
                     drawerIcon : ({ color, size }) => <Ionicons name="settings-outline" size={size} color={color} />,
                     title      : "Vistorias",
+                }}
+            />
+
+            <Drawer.Screen
+                name="CreateInspection"
+                component={CreateInspectionsScreen}
+                options={{
+                    title           : "Criar Vistoria",
+                    drawerItemStyle : { display : "none" },
                 }}
             />
 
