@@ -52,7 +52,8 @@ import EditPaymentScreen from '../screens/payments/EditPaymentScreen';
 
 export type DrawerParamList = {
   Home: undefined;
-  Employee: undefined;
+  Login: undefined;
+  Employees: undefined;
   CreateEmployee: undefined;
   EditEmployee: { employee: Employee };
   Brands: undefined;
@@ -73,10 +74,10 @@ export type DrawerParamList = {
   Maintenance       : undefined;
   CreateMaintenance : undefined;
   EditMaintenance   : { maintenance: Maintenance };
-  Inspection        : undefined;
+  Inspections       : undefined;
   CreateInspection  : undefined;
   EditInspection    : { inspection: Inspection };
-  Payment           : undefined;
+  Payments          : undefined;
   CreatePayment     : undefined;
   EditPayment       : { payment: Payment };
 };
