@@ -369,7 +369,6 @@ const DrawerNavigator = () => {
 
         </Drawer.Navigator>
     );
->>>>>>> 8bbc49f ([Navigation] Add payments screen)
 };
 
 export default DrawerNavigator;
