@@ -9,6 +9,7 @@ import CategoriesScreen, {
   Category,
 } from "../screens/categories/CategoriesScreen";
 import CreateCategoryScreen from "../screens/categories/CreateCategoryScreen";
+import EditCategoryScreen from "../screens/categories/EditCategoryScreen";
 import CreateEmployeeScreen from "../screens/employees/CreateEmployeeScreen";
 import EditEmployeeScreen from "../screens/employees/EditEmployeeScreen";
 import EmployeesScreen, {
@@ -140,6 +141,14 @@ const DrawerNavigator = () => {
         component={CreateCategoryScreen}
         options={{
           title: "Criar Categoria",
+          drawerItemStyle: { display: "none" },
+        }}
+      />
+      <Drawer.Screen
+        name="EditCategory"
+        component={EditCategoryScreen}
+        options={{
+          title: "Editar Categoria",
           drawerItemStyle: { display: "none" },
         }}
       />
