@@ -4,6 +4,7 @@ import CustomDrawerContent from "../components/CustomDrawerContent";
 import LoginScreen from "../screens/accounts/LoginScreen";
 import BrandsScreen, { Brand } from "../screens/brands/BrandsScreen";
 import CreateBrandScreen from "../screens/brands/CreateBrandScreen";
+import EditBrandScreen from "../screens/brands/EditBrandScreen";
 import CreateEmployeeScreen from "../screens/employees/CreateEmployeeScreen";
 import EditEmployeeScreen from "../screens/employees/EditEmployeeScreen";
 import EmployeesScreen, {
@@ -103,6 +104,15 @@ const DrawerNavigator = () => {
         component={CreateBrandScreen}
         options={{
           title: "Criar Marca",
+          drawerItemStyle: { display: "none" },
+        }}
+      />
+
+      <Drawer.Screen
+        name="EditBrand"
+        component={EditBrandScreen}
+        options={{
+          title: "Editar Marca",
           drawerItemStyle: { display: "none" },
         }}
       />
