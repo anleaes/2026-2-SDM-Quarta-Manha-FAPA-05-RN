@@ -113,7 +113,7 @@ const DrawerNavigator = () => {
         component={LoginScreen}
         options={{
           drawerIcon: ({ color, size }) => (
-            <Ionicons name="settings-outline" size={size} color={color} />
+            <Ionicons name="id-card-outline" size={size} color={color} />
           ),
           title: "Login",
         }}
@@ -124,7 +124,7 @@ const DrawerNavigator = () => {
         component={EmployeesScreen}
         options={{
           drawerIcon: ({ color, size }) => (
-            <Ionicons name="settings-outline" size={size} color={color} />
+            <Ionicons name="person-outline" size={size} color={color} />
           ),
           title: "Funcionários",
         }}
@@ -288,7 +288,7 @@ const DrawerNavigator = () => {
         component={MaintenanceScreen}
         options={{
           drawerIcon: ({ color, size }) => (
-            <Ionicons name="settings-outline" size={size} color={color} />
+            <Ionicons name="build-outline" size={size} color={color} />
           ),
           title: "Manutenções",
         }}
@@ -345,7 +345,7 @@ const DrawerNavigator = () => {
                 name="Payments"
                 component={PaymentsScreen}
                 options={{
-                    drawerIcon : ({ color, size }) => <Ionicons name="settings-outline" size={size} color={color} />,
+                    drawerIcon : ({ color, size }) => <Ionicons name="wallet-outline" size={size} color={color} />,
                     title      : "Pagamentos",
                 }}
             />
