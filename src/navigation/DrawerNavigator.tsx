@@ -21,6 +21,7 @@ import EditVehicleModelScreen from "../screens/vehicleModels/EditVehicleModelScr
 import VehicleModelsScreen, {
   VehicleModel,
 } from "../screens/vehicleModels/VehicleModelsScreen";
+import CreateVehicleScreen from "../screens/vehicles/CreateVehicleScreen";
 import VehiclesScreen, { Vehicle } from "../screens/vehicles/VehiclesScreen";
 
 export type DrawerParamList = {
@@ -202,6 +203,15 @@ const DrawerNavigator = () => {
             <Ionicons name="car-sport-outline" size={size} color={color} />
           ),
           title: "Veículos",
+        }}
+      />
+
+      <Drawer.Screen
+        name="CreateVehicle"
+        component={CreateVehicleScreen}
+        options={{
+          title: "Criar Veículo",
+          drawerItemStyle: { display: "none" },
         }}
       />
     </Drawer.Navigator>
