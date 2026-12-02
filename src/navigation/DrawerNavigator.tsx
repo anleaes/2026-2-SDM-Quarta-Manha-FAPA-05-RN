@@ -22,6 +22,7 @@ import VehicleModelsScreen, {
   VehicleModel,
 } from "../screens/vehicleModels/VehicleModelsScreen";
 import CreateVehicleScreen from "../screens/vehicles/CreateVehicleScreen";
+import EditVehicleScreen from "../screens/vehicles/EditVehicleScreen";
 import VehiclesScreen, { Vehicle } from "../screens/vehicles/VehiclesScreen";
 
 export type DrawerParamList = {
@@ -211,6 +212,15 @@ const DrawerNavigator = () => {
         component={CreateVehicleScreen}
         options={{
           title: "Criar Veículo",
+          drawerItemStyle: { display: "none" },
+        }}
+      />
+
+      <Drawer.Screen
+        name="EditVehicle"
+        component={EditVehicleScreen}
+        options={{
+          title: "Editar Veículo",
           drawerItemStyle: { display: "none" },
         }}
       />
