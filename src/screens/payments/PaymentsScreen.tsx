@@ -82,6 +82,7 @@ const PaymentsScreen = ({ navigation }: Props) => {
             <Row label="Custo"         value={item.cost}/>
             <Row label="Forma"         value={item.type}/>
             <Row label="Status"        value={item.status}/>
+            <Row label="Registrado Em" value={item.created_at}/>
             <Row label="Confirmado Em" value={item.approved}/>
             <Row label="Comprovante"   value={item.receipt}/>
             <Row label="Funcionário"   value={getEmployee(item.employee)}/>
