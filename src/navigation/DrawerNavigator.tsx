@@ -2,37 +2,49 @@ import { Ionicons } from "@expo/vector-icons";
 import { createDrawerNavigator } from "@react-navigation/drawer";
 import CustomDrawerContent from "../components/CustomDrawerContent";
 import LoginScreen from "../screens/accounts/LoginScreen";
+
 import BrandsScreen, { Brand } from "../screens/brands/BrandsScreen";
 import CreateBrandScreen from "../screens/brands/CreateBrandScreen";
 import EditBrandScreen from "../screens/brands/EditBrandScreen";
+
 import CategoriesScreen, {
   Category,
 } from "../screens/categories/CategoriesScreen";
 import CreateCategoryScreen from "../screens/categories/CreateCategoryScreen";
 import EditCategoryScreen from "../screens/categories/EditCategoryScreen";
+
 import CnhsScreen, { CNH } from "../screens/cnhs/CnhsScreen";
+import CreateCnhScreen from "../screens/cnhs/CreateCnhScreen";
+
 import CreateEmployeeScreen from "../screens/employees/CreateEmployeeScreen";
 import EditEmployeeScreen from "../screens/employees/EditEmployeeScreen";
 import EmployeesScreen, {
   Employee,
 } from "../screens/employees/EmployeesScreen";
+
 import HomeScreen from "../screens/HomeScreen";
+
 import CreateVehicleModelScreen from "../screens/vehicleModels/CreateVehicleModelScreen";
 import EditVehicleModelScreen from "../screens/vehicleModels/EditVehicleModelScreen";
 import VehicleModelsScreen, {
   VehicleModel,
 } from "../screens/vehicleModels/VehicleModelsScreen";
+
 import CreateVehicleScreen from "../screens/vehicles/CreateVehicleScreen";
 import EditVehicleScreen from "../screens/vehicles/EditVehicleScreen";
 import VehiclesScreen, { Vehicle } from "../screens/vehicles/VehiclesScreen";
 
-import MaintenanceScreen, { Maintenance } from '../screens/maintenance/MaintenanceScreen';
-import CreateMaintenanceScreen from '../screens/maintenance/CreateMaintenanceScreen';
-import EditMaintenanceScreen from '../screens/maintenance/EditMaintenanceScreen';
+import CreateMaintenanceScreen from "../screens/maintenance/CreateMaintenanceScreen";
+import EditMaintenanceScreen from "../screens/maintenance/EditMaintenanceScreen";
+import MaintenanceScreen, {
+  Maintenance,
+} from "../screens/maintenance/MaintenanceScreen";
 
-import InspectionsScreen, { Inspection } from '../screens/inspections/InspectionsScreen';
-import CreateInspectionScreen from '../screens/inspections/CreateInspectionScreen';
-import EditInspectionScreen from '../screens/inspections/EditInspectionScreen';
+import CreateInspectionScreen from "../screens/inspections/CreateInspectionScreen";
+import EditInspectionScreen from "../screens/inspections/EditInspectionScreen";
+import InspectionsScreen, {
+  Inspection,
+} from "../screens/inspections/InspectionsScreen";
 
 export type DrawerParamList = {
   Home: undefined;
@@ -54,12 +66,12 @@ export type DrawerParamList = {
   Cnhs: undefined;
   CreateCnh: undefined;
   EditCnh: { cnh: CNH };
-  Maintenance       : undefined;
-  CreateMaintenance : undefined;
-  EditMaintenance   : { maintenance: Maintenance };
-  Inspection        : undefined;
-  CreateInspection  : undefined;
-  EditInspection    : { inspection: Inspection };
+  Maintenance: undefined;
+  CreateMaintenance: undefined;
+  EditMaintenance: { maintenance: Maintenance };
+  Inspection: undefined;
+  CreateInspection: undefined;
+  EditInspection: { inspection: Inspection };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -253,62 +265,75 @@ const DrawerNavigator = () => {
           title: "CNHs",
         }}
       />
-            <Drawer.Screen
-                name="Maintenance"
-                component={MaintenanceScreen}
-                options={{
-                    drawerIcon : ({ color, size }) => <Ionicons name="settings-outline" size={size} color={color} />,
-                    title      : "Manutenções",
-                }}
-            />
 
-            <Drawer.Screen
-                name="CreateMaintenance"
-                component={CreateMaintenanceScreen}
-                options={{
-                    title           : "Criar Manutenção",
-                    drawerItemStyle : { display : "none" },
-                }}
-            />
+      <Drawer.Screen
+        name="CreateCnh"
+        component={CreateCnhScreen}
+        options={{
+          title: "Criar CNH",
+          drawerItemStyle: { display: "none" },
+        }}
+      />
 
-            <Drawer.Screen
-                name="EditMaintenance"
-                component={EditMaintenanceScreen}
-                options={{
-                    title           : "Editar Manutenção",
-                    drawerItemStyle : { display : "none" },
-                }}
-            />
+      <Drawer.Screen
+        name="Maintenance"
+        component={MaintenanceScreen}
+        options={{
+          drawerIcon: ({ color, size }) => (
+            <Ionicons name="settings-outline" size={size} color={color} />
+          ),
+          title: "Manutenções",
+        }}
+      />
 
-            <Drawer.Screen
-                name="Inspections"
-                component={InspectionsScreen}
-                options={{
-                    drawerIcon : ({ color, size }) => <Ionicons name="settings-outline" size={size} color={color} />,
-                    title      : "Vistorias",
-                }}
-            />
+      <Drawer.Screen
+        name="CreateMaintenance"
+        component={CreateMaintenanceScreen}
+        options={{
+          title: "Criar Manutenção",
+          drawerItemStyle: { display: "none" },
+        }}
+      />
 
-            <Drawer.Screen
-                name="CreateInspection"
-                component={CreateInspectionScreen}
-                options={{
-                    title           : "Criar Vistoria",
-                    drawerItemStyle : { display : "none" },
-                }}
-            />
+      <Drawer.Screen
+        name="EditMaintenance"
+        component={EditMaintenanceScreen}
+        options={{
+          title: "Editar Manutenção",
+          drawerItemStyle: { display: "none" },
+        }}
+      />
 
-            <Drawer.Screen
-                name="EditInspection"
-                component={EditInspectionScreen}
-                options={{
-                    title           : "Editar Vistoria",
-                    drawerItemStyle : { display : "none" },
-                }}
-            />
+      <Drawer.Screen
+        name="Inspections"
+        component={InspectionsScreen}
+        options={{
+          drawerIcon: ({ color, size }) => (
+            <Ionicons name="settings-outline" size={size} color={color} />
+          ),
+          title: "Vistorias",
+        }}
+      />
 
-        </Drawer.Navigator>
-    );
+      <Drawer.Screen
+        name="CreateInspection"
+        component={CreateInspectionScreen}
+        options={{
+          title: "Criar Vistoria",
+          drawerItemStyle: { display: "none" },
+        }}
+      />
+
+      <Drawer.Screen
+        name="EditInspection"
+        component={EditInspectionScreen}
+        options={{
+          title: "Editar Vistoria",
+          drawerItemStyle: { display: "none" },
+        }}
+      />
+    </Drawer.Navigator>
+  );
 };
 
 export default DrawerNavigator;
