@@ -3,12 +3,12 @@ import { DrawerScreenProps } from "@react-navigation/drawer";
 import { useFocusEffect } from "@react-navigation/native";
 import { useCallback, useState } from "react";
 import {
-    ActivityIndicator,
-    FlatList,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  ActivityIndicator,
+  FlatList,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
 import { fetchAPI } from "../../api/client";
 import { DrawerParamList } from "../../navigation/DrawerNavigator";
@@ -34,7 +34,7 @@ const VehicleModelsScreen = ({ navigation }: Props) => {
   const [brands, setBrands] = useState<Brand[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
-
+  const [error, setError] = useState("");
   const fetchVehicleModels = async () => {
     setLoading(true);
     const [resModels, resBrands, resCategories] = await Promise.all([
@@ -57,11 +57,15 @@ const VehicleModelsScreen = ({ navigation }: Props) => {
   );
 
   const handleDelete = async (id: number) => {
+    setError("");
     const response = await fetchAPI(`modelos/${id}/`, {
       method: "DELETE",
     });
     if (response.ok) {
       setVehicleModels((prev) => prev.filter((m) => m.id !== id));
+    } else {
+      const data = await response.json().catch(() => ({}));
+      setError(data.detail ?? "Não foi possível excluir.");
     }
   };
 
@@ -112,6 +116,7 @@ const VehicleModelsScreen = ({ navigation }: Props) => {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Modelos de Veículos</Text>
+      {error ? <Text style={styles.error}>{error}</Text> : null}
       {loading ? (
         <ActivityIndicator size="large" color="#4B7BE5" />
       ) : (
@@ -195,6 +200,11 @@ const styles = StyleSheet.create({
     borderRadius: 28,
     padding: 14,
     elevation: 4,
+  },
+  error: {
+    color: "#E54848",
+    marginBottom: 12,
+    alignSelf: "center",
   },
 });
 
