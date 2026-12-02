@@ -48,6 +48,7 @@ import InspectionsScreen, {
 
 import PaymentsScreen, { Payment } from '../screens/payments/PaymentsScreen';
 import CreatePaymentScreen from '../screens/payments/CreatePaymentScreen';
+import EditPaymentScreen from '../screens/payments/EditPaymentScreen';
 
 export type DrawerParamList = {
   Home: undefined;
@@ -77,6 +78,7 @@ export type DrawerParamList = {
   EditInspection    : { inspection: Inspection };
   Payment           : undefined;
   CreatePayment     : undefined;
+  EditPayment       : { payment: Payment };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -352,6 +354,15 @@ const DrawerNavigator = () => {
                 component={CreatePaymentScreen}
                 options={{
                     title           : "Criar Pagamento",
+                    drawerItemStyle : { display : "none" },
+                }}
+            />
+
+            <Drawer.Screen
+                name="EditPayment"
+                component={EditPaymentScreen}
+                options={{
+                    title           : "Editar Pagamento",
                     drawerItemStyle : { display : "none" },
                 }}
             />
