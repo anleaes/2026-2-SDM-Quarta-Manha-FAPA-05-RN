@@ -15,6 +15,7 @@ import EditCategoryScreen from "../screens/categories/EditCategoryScreen";
 
 import CnhsScreen, { CNH } from "../screens/cnhs/CnhsScreen";
 import CreateCnhScreen from "../screens/cnhs/CreateCnhScreen";
+import EditCnhScreen from "../screens/cnhs/EditCnhScreen";
 
 import CreateEmployeeScreen from "../screens/employees/CreateEmployeeScreen";
 import EditEmployeeScreen from "../screens/employees/EditEmployeeScreen";
@@ -46,9 +47,9 @@ import InspectionsScreen, {
   Inspection,
 } from "../screens/inspections/InspectionsScreen";
 
-import PaymentsScreen, { Payment } from '../screens/payments/PaymentsScreen';
-import CreatePaymentScreen from '../screens/payments/CreatePaymentScreen';
-import EditPaymentScreen from '../screens/payments/EditPaymentScreen';
+import CreatePaymentScreen from "../screens/payments/CreatePaymentScreen";
+import EditPaymentScreen from "../screens/payments/EditPaymentScreen";
+import PaymentsScreen, { Payment } from "../screens/payments/PaymentsScreen";
 
 export type DrawerParamList = {
   Home: undefined;
@@ -71,15 +72,15 @@ export type DrawerParamList = {
   Cnhs: undefined;
   CreateCnh: undefined;
   EditCnh: { cnh: CNH };
-  Maintenance       : undefined;
-  CreateMaintenance : undefined;
-  EditMaintenance   : { maintenance: Maintenance };
-  Inspections       : undefined;
-  CreateInspection  : undefined;
-  EditInspection    : { inspection: Inspection };
-  Payments          : undefined;
-  CreatePayment     : undefined;
-  EditPayment       : { payment: Payment };
+  Maintenance: undefined;
+  CreateMaintenance: undefined;
+  EditMaintenance: { maintenance: Maintenance };
+  Inspections: undefined;
+  CreateInspection: undefined;
+  EditInspection: { inspection: Inspection };
+  Payments: undefined;
+  CreatePayment: undefined;
+  EditPayment: { payment: Payment };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -284,6 +285,15 @@ const DrawerNavigator = () => {
       />
 
       <Drawer.Screen
+        name="EditCnh"
+        component={EditCnhScreen}
+        options={{
+          title: "Editar CNH",
+          drawerItemStyle: { display: "none" },
+        }}
+      />
+
+      <Drawer.Screen
         name="Maintenance"
         component={MaintenanceScreen}
         options={{
@@ -323,53 +333,54 @@ const DrawerNavigator = () => {
         }}
       />
 
-        <Drawer.Screen
-            name="CreateInspection"
-            component={CreateInspectionScreen}
-            options={{
-                title: "Criar Vistoria",
-                drawerItemStyle: { display: "none" },
-            }}
-        />
+      <Drawer.Screen
+        name="CreateInspection"
+        component={CreateInspectionScreen}
+        options={{
+          title: "Criar Vistoria",
+          drawerItemStyle: { display: "none" },
+        }}
+      />
 
-        <Drawer.Screen
-            name="EditInspection"
-            component={EditInspectionScreen}
-            options={{
-                title: "Editar Vistoria",
-                drawerItemStyle: { display: "none" },
-            }}
-        />
+      <Drawer.Screen
+        name="EditInspection"
+        component={EditInspectionScreen}
+        options={{
+          title: "Editar Vistoria",
+          drawerItemStyle: { display: "none" },
+        }}
+      />
 
-            <Drawer.Screen
-                name="Payments"
-                component={PaymentsScreen}
-                options={{
-                    drawerIcon : ({ color, size }) => <Ionicons name="wallet-outline" size={size} color={color} />,
-                    title      : "Pagamentos",
-                }}
-            />
+      <Drawer.Screen
+        name="Payments"
+        component={PaymentsScreen}
+        options={{
+          drawerIcon: ({ color, size }) => (
+            <Ionicons name="wallet-outline" size={size} color={color} />
+          ),
+          title: "Pagamentos",
+        }}
+      />
 
-            <Drawer.Screen
-                name="CreatePayment"
-                component={CreatePaymentScreen}
-                options={{
-                    title           : "Criar Pagamento",
-                    drawerItemStyle : { display : "none" },
-                }}
-            />
+      <Drawer.Screen
+        name="CreatePayment"
+        component={CreatePaymentScreen}
+        options={{
+          title: "Criar Pagamento",
+          drawerItemStyle: { display: "none" },
+        }}
+      />
 
-            <Drawer.Screen
-                name="EditPayment"
-                component={EditPaymentScreen}
-                options={{
-                    title           : "Editar Pagamento",
-                    drawerItemStyle : { display : "none" },
-                }}
-            />
-
-        </Drawer.Navigator>
-    );
+      <Drawer.Screen
+        name="EditPayment"
+        component={EditPaymentScreen}
+        options={{
+          title: "Editar Pagamento",
+          drawerItemStyle: { display: "none" },
+        }}
+      />
+    </Drawer.Navigator>
+  );
 };
 
 export default DrawerNavigator;
