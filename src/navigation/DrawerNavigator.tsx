@@ -59,6 +59,8 @@ import CreateProtectionScreen from "../screens/protections/CreateProtectionsScre
 import EditProtectionScreen from "../screens/protections/EditProtectionScreen";
 import ProtectionsScreen, { Protection } from "../screens/protections/ProtectionsScreen";
 
+import ReservationsScreen, { Reservation } from "../screens/reservations/ReservationsScreen";
+
 export type DrawerParamList = {
   Home                : undefined;
   Login: undefined;
@@ -116,6 +118,10 @@ export type DrawerParamList = {
   Protections         : undefined;
   CreateProtection     : undefined;
   EditProtection       : { protection: Protection };
+
+  Reservations        : undefined;
+  CreateReservation     : undefined;
+  EditReservation       : { reservation: Reservation };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -470,6 +476,17 @@ const DrawerNavigator = () => {
         options={{
           title: "Editar Proteção",
           drawerItemStyle: { display: "none" },
+        }}
+      />
+
+      <Drawer.Screen
+        name="Reservations"
+        component={ReservationsScreen}
+        options={{
+          drawerIcon: ({ color, size }) => (
+            <Ionicons name="calendar-outline" size={size} color={color} />
+          ),
+          title: "Reservas",
         }}
       />
       
