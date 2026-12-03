@@ -4,6 +4,7 @@ import CustomDrawerContent from "../components/CustomDrawerContent";
 import LoginScreen from "../screens/accounts/LoginScreen";
 
 import ClientsScreen, { Client } from "../screens/clients/ClientsScreen";
+import CreateClientScreen from "../screens/clients/CreateClientScreen";
 
 import BrandsScreen, { Brand } from "../screens/brands/BrandsScreen";
 import CreateBrandScreen from "../screens/brands/CreateBrandScreen";
@@ -413,6 +414,15 @@ const DrawerNavigator = () => {
             <Ionicons name="people-outline" size={size} color={color} />
           ),
           title: "Clientes",
+        }}
+      />
+
+      <Drawer.Screen
+        name="CreateClient"
+        component={CreateClientScreen}
+        options={{
+          title: "Criar Cliente",
+          drawerItemStyle: { display: "none" },
         }}
       />
       
