@@ -3,6 +3,8 @@ import { createDrawerNavigator } from "@react-navigation/drawer";
 import CustomDrawerContent from "../components/CustomDrawerContent";
 import LoginScreen from "../screens/accounts/LoginScreen";
 
+import ClientsScreen, { Client } from "../screens/clients/ClientsScreen";
+
 import BrandsScreen, { Brand } from "../screens/brands/BrandsScreen";
 import CreateBrandScreen from "../screens/brands/CreateBrandScreen";
 import EditBrandScreen from "../screens/brands/EditBrandScreen";
@@ -52,35 +54,58 @@ import EditPaymentScreen from "../screens/payments/EditPaymentScreen";
 import PaymentsScreen, { Payment } from "../screens/payments/PaymentsScreen";
 
 export type DrawerParamList = {
-  Home: undefined;
+  Home                : undefined;
   Login: undefined;
-  Employees: undefined;
-  CreateEmployee: undefined;
-  EditEmployee: { employee: Employee };
-  Brands: undefined;
-  CreateBrand: undefined;
-  EditBrand: { brand: Brand };
-  Categories: undefined;
-  CreateCategory: undefined;
-  EditCategory: { category: Category };
-  VehicleModels: undefined;
-  CreateVehicleModel: undefined;
-  EditVehicleModel: { vehicleModel: VehicleModel };
-  Vehicles: undefined;
-  CreateVehicle: undefined;
-  EditVehicle: { vehicle: Vehicle };
-  Cnhs: undefined;
-  CreateCnh: undefined;
-  EditCnh: { cnh: CNH };
-  Maintenance: undefined;
-  CreateMaintenance: undefined;
-  EditMaintenance: { maintenance: Maintenance };
-  Inspections: undefined;
-  CreateInspection: undefined;
-  EditInspection: { inspection: Inspection };
-  Payments: undefined;
-  CreatePayment: undefined;
-  EditPayment: { payment: Payment };
+
+
+  Employees           : undefined;
+  CreateEmployee      : undefined;
+  EditEmployee        : { employee: Employee };
+
+
+  Brands              : undefined;
+  CreateBrand         : undefined;
+  EditBrand           : { brand: Brand };
+
+
+  Categories          : undefined;
+  CreateCategory      : undefined;
+  EditCategory        : { category: Category };
+
+
+  VehicleModels       : undefined;
+  CreateVehicleModel  : undefined;
+  EditVehicleModel    : { vehicleModel: VehicleModel };
+
+
+  Vehicles            : undefined;
+  CreateVehicle       : undefined;
+  EditVehicle         : { vehicle: Vehicle };
+
+
+  Cnhs                : undefined;
+  CreateCnh           : undefined;
+  EditCnh             : { cnh: CNH };
+
+
+  Maintenance         : undefined;
+  CreateMaintenance   : undefined;
+  EditMaintenance     : { maintenance: Maintenance };
+
+
+  Inspections         : undefined;
+  CreateInspection    : undefined;
+  EditInspection      : { inspection: Inspection };
+
+
+  Payments            : undefined;
+  CreatePayment       : undefined;
+  EditPayment         : { payment: Payment };
+
+
+  Clients             : undefined;
+  CreateClient        : undefined;
+  EditClient          : { client: Client };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -379,6 +404,18 @@ const DrawerNavigator = () => {
           drawerItemStyle: { display: "none" },
         }}
       />
+
+      <Drawer.Screen
+        name="Clients"
+        component={ClientsScreen}
+        options={{
+          drawerIcon: ({ color, size }) => (
+            <Ionicons name="people-outline" size={size} color={color} />
+          ),
+          title: "Clientes",
+        }}
+      />
+      
     </Drawer.Navigator>
   );
 };
