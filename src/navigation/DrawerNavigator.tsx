@@ -5,6 +5,7 @@ import LoginScreen from "../screens/accounts/LoginScreen";
 
 import ClientsScreen, { Client } from "../screens/clients/ClientsScreen";
 import CreateClientScreen from "../screens/clients/CreateClientScreen";
+import EditClientScreen from "../screens/clients/EditClientScreen";
 
 import BrandsScreen, { Brand } from "../screens/brands/BrandsScreen";
 import CreateBrandScreen from "../screens/brands/CreateBrandScreen";
@@ -422,6 +423,15 @@ const DrawerNavigator = () => {
         component={CreateClientScreen}
         options={{
           title: "Criar Cliente",
+          drawerItemStyle: { display: "none" },
+        }}
+      />
+
+      <Drawer.Screen
+        name="EditClient"
+        component={EditClientScreen}
+        options={{
+          title: "Editar Cliente",
           drawerItemStyle: { display: "none" },
         }}
       />
