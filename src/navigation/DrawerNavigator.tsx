@@ -56,6 +56,7 @@ import EditPaymentScreen from "../screens/payments/EditPaymentScreen";
 import PaymentsScreen, { Payment } from "../screens/payments/PaymentsScreen";
 
 import CreateProtectionScreen from "../screens/protections/CreateProtectionsScreen";
+import EditProtectionScreen from "../screens/protections/EditProtectionScreen";
 import ProtectionsScreen, { Protection } from "../screens/protections/ProtectionsScreen";
 
 export type DrawerParamList = {
@@ -459,6 +460,15 @@ const DrawerNavigator = () => {
         component={CreateProtectionScreen}
         options={{
           title: "Criar Proteção",
+          drawerItemStyle: { display: "none" },
+        }}
+      />
+
+      <Drawer.Screen
+        name="EditProtection"
+        component={EditProtectionScreen}
+        options={{
+          title: "Editar Proteção",
           drawerItemStyle: { display: "none" },
         }}
       />
