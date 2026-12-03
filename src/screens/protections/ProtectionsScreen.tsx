@@ -3,12 +3,12 @@ import { DrawerScreenProps } from "@react-navigation/drawer";
 import { useFocusEffect } from "@react-navigation/native";
 import { useCallback, useState } from "react";
 import {
-    ActivityIndicator,
-    FlatList,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  ActivityIndicator,
+  FlatList,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
 import { fetchAPI } from "../../api/client";
 import { DrawerParamList } from "../../navigation/DrawerNavigator";
@@ -24,7 +24,6 @@ export type Protection = {
   is_active: boolean;
 };
 
-// O backend devolve decimal como texto ("45.00"); mostra como "R$ 45,00"
 export const formatMoney = (value: string) =>
   `R$ ${Number(value).toFixed(2).replace(".", ",")}`;
 
@@ -56,7 +55,6 @@ const ProtectionsScreen = ({ navigation }: Props) => {
     if (response.ok) {
       setProtections((prev) => prev.filter((p) => p.id !== id));
     } else {
-      // Ex.: proteção usada em alguma reserva ou locação (PROTECT)
       const data = await response.json().catch(() => ({}));
       setError(data.detail ?? "Não foi possível excluir.");
     }

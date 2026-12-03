@@ -3,12 +3,12 @@ import { DrawerScreenProps } from "@react-navigation/drawer";
 import * as DocumentPicker from "expo-document-picker";
 import { useEffect, useState } from "react";
 import {
-    ActivityIndicator,
-    Button,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
+  ActivityIndicator,
+  Button,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
 } from "react-native";
 import { fetchAPI } from "../../api/client";
 import { DrawerParamList } from "../../navigation/DrawerNavigator";
@@ -67,12 +67,9 @@ const EditCnhScreen = ({ route, navigation }: Props) => {
     formData.append("number", number);
     formData.append("category", category);
     formData.append("expiration_date", expirationDate);
-    // O arquivo só é enviado se o usuário escolher um novo
     if (document?.file) {
-      // Navegador: o picker já devolve um File
       formData.append("document", document.file);
     } else if (document) {
-      // Celular: o arquivo é enviado pela uri
       formData.append("document", {
         uri: document.uri,
         name: document.name,

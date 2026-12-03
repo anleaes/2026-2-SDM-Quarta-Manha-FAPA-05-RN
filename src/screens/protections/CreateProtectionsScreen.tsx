@@ -46,7 +46,6 @@ const CreateProtectionScreen = ({ navigation }: Props) => {
       body: JSON.stringify({
         name: name,
         description: description,
-        // Aceita "45,90" ou "45.90": o backend espera ponto
         daily_rate: dailyRate.replace(",", "."),
         deductible: deductible.replace(",", "."),
         is_active: isActive,

@@ -3,12 +3,12 @@ import { DrawerScreenProps } from "@react-navigation/drawer";
 import { useFocusEffect } from "@react-navigation/native";
 import { useCallback, useState } from "react";
 import {
-    ActivityIndicator,
-    FlatList,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  ActivityIndicator,
+  FlatList,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
 import { fetchAPI } from "../../api/client";
 import { DrawerParamList } from "../../navigation/DrawerNavigator";
@@ -24,7 +24,6 @@ export type CNH = {
   document: string | null;
 };
 
-// Só o necessário do cliente para mostrar o nome
 export type ClientOption = {
   id: number;
   name: string;

@@ -4,14 +4,14 @@ import { useFocusEffect } from "@react-navigation/native";
 import * as ImagePicker from "expo-image-picker";
 import { useCallback, useState } from "react";
 import {
-    ActivityIndicator,
-    Button,
-    ScrollView,
-    StyleSheet,
-    Switch,
-    Text,
-    TextInput,
-    View,
+  ActivityIndicator,
+  Button,
+  ScrollView,
+  StyleSheet,
+  Switch,
+  Text,
+  TextInput,
+  View,
 } from "react-native";
 import { fetchAPI } from "../../api/client";
 import { DrawerParamList } from "../../navigation/DrawerNavigator";
@@ -82,10 +82,8 @@ const CreateVehicleScreen = ({ navigation }: Props) => {
     formData.append("current_km", currentKm);
     formData.append("is_active", isActive ? "true" : "false");
     if (photo.file) {
-      // Navegador: o picker já devolve um File
       formData.append("photo", photo.file);
     } else {
-      // Celular: o arquivo é enviado pela uri
       formData.append("photo", {
         uri: photo.uri,
         name: photo.fileName ?? "foto.jpg",

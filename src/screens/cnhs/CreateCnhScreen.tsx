@@ -4,12 +4,12 @@ import { useFocusEffect } from "@react-navigation/native";
 import * as DocumentPicker from "expo-document-picker";
 import { useCallback, useState } from "react";
 import {
-    ActivityIndicator,
-    Button,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
+  ActivityIndicator,
+  Button,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
 } from "react-native";
 import { fetchAPI } from "../../api/client";
 import { DrawerParamList } from "../../navigation/DrawerNavigator";
@@ -73,10 +73,8 @@ const CreateCnhScreen = ({ navigation }: Props) => {
     formData.append("category", category);
     formData.append("expiration_date", expirationDate);
     if (document.file) {
-      // Navegador: o picker já devolve um File
       formData.append("document", document.file);
     } else {
-      // Celular: o arquivo é enviado pela uri
       formData.append("document", {
         uri: document.uri,
         name: document.name,
