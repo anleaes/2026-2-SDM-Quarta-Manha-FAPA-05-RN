@@ -2,14 +2,14 @@ import { DrawerScreenProps } from "@react-navigation/drawer";
 import { useFocusEffect } from "@react-navigation/native";
 import { useCallback, useState } from "react";
 import {
-    ActivityIndicator,
-    Button,
-    ScrollView,
-    StyleSheet,
-    Switch,
-    Text,
-    TextInput,
-    View,
+  ActivityIndicator,
+  Button,
+  ScrollView,
+  StyleSheet,
+  Switch,
+  Text,
+  TextInput,
+  View,
 } from "react-native";
 import { fetchAPI } from "../../api/client";
 import { DrawerParamList } from "../../navigation/DrawerNavigator";
@@ -58,7 +58,6 @@ const CreateClientScreen = ({ navigation }: Props) => {
     if (response.ok) {
       navigation.navigate("Clients");
     } else {
-      // Mostra a primeira mensagem do backend (ex.: CPF ou email já cadastrado)
       const data = await response.json().catch(() => ({}));
       const first = Object.values(data)[0];
       setError(

@@ -3,14 +3,14 @@ import { DrawerScreenProps } from "@react-navigation/drawer";
 import * as ImagePicker from "expo-image-picker";
 import { useEffect, useState } from "react";
 import {
-    ActivityIndicator,
-    Button,
-    ScrollView,
-    StyleSheet,
-    Switch,
-    Text,
-    TextInput,
-    View,
+  ActivityIndicator,
+  Button,
+  ScrollView,
+  StyleSheet,
+  Switch,
+  Text,
+  TextInput,
+  View,
 } from "react-native";
 import { fetchAPI } from "../../api/client";
 import { DrawerParamList } from "../../navigation/DrawerNavigator";
@@ -76,12 +76,9 @@ const EditVehicleScreen = ({ route, navigation }: Props) => {
     formData.append("color", color);
     formData.append("current_km", currentKm);
     formData.append("is_active", isActive ? "true" : "false");
-    // A foto só é enviada se o usuário escolher uma nova
     if (photo?.file) {
-      // Navegador: o picker já devolve um File
       formData.append("photo", photo.file);
     } else if (photo) {
-      // Celular: o arquivo é enviado pela uri
       formData.append("photo", {
         uri: photo.uri,
         name: photo.fileName ?? "foto.jpg",
