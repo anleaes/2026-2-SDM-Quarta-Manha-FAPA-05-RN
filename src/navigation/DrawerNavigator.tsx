@@ -59,6 +59,7 @@ import CreateProtectionScreen from "../screens/protections/CreateProtectionsScre
 import EditProtectionScreen from "../screens/protections/EditProtectionScreen";
 import ProtectionsScreen, { Protection } from "../screens/protections/ProtectionsScreen";
 
+import CreateReservationScreen from "../screens/reservations/CreateReservationScreen";
 import ReservationsScreen, { Reservation } from "../screens/reservations/ReservationsScreen";
 
 export type DrawerParamList = {
@@ -487,6 +488,15 @@ const DrawerNavigator = () => {
             <Ionicons name="calendar-outline" size={size} color={color} />
           ),
           title: "Reservas",
+        }}
+      />
+
+      <Drawer.Screen
+        name="CreateReservation"
+        component={CreateReservationScreen}
+        options={{
+          title: "Criar Reserva",
+          drawerItemStyle: { display: "none" },
         }}
       />
       
