@@ -63,7 +63,7 @@ import CreateReservationScreen from "../screens/reservations/CreateReservationSc
 import EditReservationScreen from "../screens/reservations/EditReservationScreen";
 import ReservationsScreen, { Reservation } from "../screens/reservations/ReservationsScreen";
 
-import RentalsScreen, { Rentals } from "../screens/rentals/RentasScreen";
+import RentalsScreen, { Rental } from "../screens/rentals/RentalsScreen";
 
 export type DrawerParamList = {
   Home                : undefined;
@@ -129,7 +129,7 @@ export type DrawerParamList = {
 
   Rentals             : undefined;
   CreateRental        : undefined;
-  EditRental          : { rental: Rentals };
+  EditRental          : { rental: Rental };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
