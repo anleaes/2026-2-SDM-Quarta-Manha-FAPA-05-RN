@@ -55,6 +55,8 @@ import CreatePaymentScreen from "../screens/payments/CreatePaymentScreen";
 import EditPaymentScreen from "../screens/payments/EditPaymentScreen";
 import PaymentsScreen, { Payment } from "../screens/payments/PaymentsScreen";
 
+import ProtectionsScreen, { Protection } from "../screens/protections/ProtectionsScreen";
+
 export type DrawerParamList = {
   Home                : undefined;
   Login: undefined;
@@ -108,6 +110,10 @@ export type DrawerParamList = {
   Clients             : undefined;
   CreateClient        : undefined;
   EditClient          : { client: Client };
+
+  Protections         : undefined;
+  CreateProtection     : undefined;
+  EditProtection       : { protection: Protection };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -433,6 +439,17 @@ const DrawerNavigator = () => {
         options={{
           title: "Editar Cliente",
           drawerItemStyle: { display: "none" },
+        }}
+      />
+
+      <Drawer.Screen
+        name="Protections"
+        component={ProtectionsScreen}
+        options={{
+          drawerIcon: ({ color, size }) => (
+            <Ionicons name="shield-checkmark-outline" size={size} color={color} />
+          ),
+          title: "Proteções",
         }}
       />
       
