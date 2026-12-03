@@ -63,7 +63,8 @@ import CreateReservationScreen from "../screens/reservations/CreateReservationSc
 import EditReservationScreen from "../screens/reservations/EditReservationScreen";
 import ReservationsScreen, { Reservation } from "../screens/reservations/ReservationsScreen";
 
-import RentalsScreen, { Rentals } from "../screens/rentals/RentasScreen";
+import CreateRentalScreen from "../screens/rentals/CreateRentalScreen";
+import RentalsScreen, { Rental } from "../screens/rentals/RentalsScreen";
 
 export type DrawerParamList = {
   Home                : undefined;
@@ -129,7 +130,7 @@ export type DrawerParamList = {
 
   Rentals             : undefined;
   CreateRental        : undefined;
-  EditRental          : { rental: Rentals };
+  EditRental          : { rental: Rental };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -524,6 +525,15 @@ const DrawerNavigator = () => {
             <Ionicons name="car-sport-outline" size={size} color={color} />
           ),
           title: "Locações",
+        }}
+      />
+
+      <Drawer.Screen
+        name="CreateRental"
+        component={CreateRentalScreen}
+        options={{
+          title: "Criar Locação",
+          drawerItemStyle: { display: "none" },
         }}
       />
       
