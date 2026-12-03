@@ -60,6 +60,7 @@ import EditProtectionScreen from "../screens/protections/EditProtectionScreen";
 import ProtectionsScreen, { Protection } from "../screens/protections/ProtectionsScreen";
 
 import CreateReservationScreen from "../screens/reservations/CreateReservationScreen";
+import EditReservationScreen from "../screens/reservations/EditReservationScreen";
 import ReservationsScreen, { Reservation } from "../screens/reservations/ReservationsScreen";
 
 export type DrawerParamList = {
@@ -496,6 +497,15 @@ const DrawerNavigator = () => {
         component={CreateReservationScreen}
         options={{
           title: "Criar Reserva",
+          drawerItemStyle: { display: "none" },
+        }}
+      />
+
+      <Drawer.Screen
+        name="EditReservation"
+        component={EditReservationScreen}
+        options={{
+          title: "Editar Reserva",
           drawerItemStyle: { display: "none" },
         }}
       />
