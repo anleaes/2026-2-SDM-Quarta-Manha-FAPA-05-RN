@@ -64,6 +64,7 @@ import EditReservationScreen from "../screens/reservations/EditReservationScreen
 import ReservationsScreen, { Reservation } from "../screens/reservations/ReservationsScreen";
 
 import CreateRentalScreen from "../screens/rentals/CreateRentalScreen";
+import EditRentalScreen from "../screens/rentals/EditRentalScreen";
 import RentalsScreen, { Rental } from "../screens/rentals/RentalsScreen";
 
 export type DrawerParamList = {
@@ -533,6 +534,15 @@ const DrawerNavigator = () => {
         component={CreateRentalScreen}
         options={{
           title: "Criar Locação",
+          drawerItemStyle: { display: "none" },
+        }}
+      />
+
+      <Drawer.Screen
+        name="EditRental"
+        component={EditRentalScreen}
+        options={{
+          title: "Editar Locação",
           drawerItemStyle: { display: "none" },
         }}
       />
