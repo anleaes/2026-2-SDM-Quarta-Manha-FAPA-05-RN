@@ -55,6 +55,7 @@ import CreatePaymentScreen from "../screens/payments/CreatePaymentScreen";
 import EditPaymentScreen from "../screens/payments/EditPaymentScreen";
 import PaymentsScreen, { Payment } from "../screens/payments/PaymentsScreen";
 
+import CreateProtectionScreen from "../screens/protections/CreateProtectionsScreen";
 import ProtectionsScreen, { Protection } from "../screens/protections/ProtectionsScreen";
 
 export type DrawerParamList = {
@@ -450,6 +451,15 @@ const DrawerNavigator = () => {
             <Ionicons name="shield-checkmark-outline" size={size} color={color} />
           ),
           title: "Proteções",
+        }}
+      />
+
+      <Drawer.Screen
+        name="CreateProtection"
+        component={CreateProtectionScreen}
+        options={{
+          title: "Criar Proteção",
+          drawerItemStyle: { display: "none" },
         }}
       />
       
